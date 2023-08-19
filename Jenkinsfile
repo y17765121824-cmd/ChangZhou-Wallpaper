@@ -8,6 +8,10 @@ node {
     }
     stage('工程编译'){
         echo '工程编译'
+        sh """
+            PATH=/usr/soft/apache-maven-3.6.3/bin:$PATH
+            mvn clean package -DskipTests=true
+        """
     }
     stage('镜像打包'){
         echo '镜像打包'
