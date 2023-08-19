@@ -9,7 +9,7 @@ node {
     stage('工程编译'){
         echo '工程编译'
         sh """
-            PATH=/usr/soft/apache-maven-3.6.3/bin:$PATH
+            PATH=/usr/local/apache-maven-3.6.3/bin:$PATH
             mvn clean package -DskipTests=true
         """
     }
