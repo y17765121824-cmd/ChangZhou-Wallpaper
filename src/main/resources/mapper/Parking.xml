@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wnxy.parking.mapper.ParkingMapper">
+
+    <select id="findPage" resultType="com.wnxy.parking.entity.Parking">
+        SELECT
+        p.*,o.username,o.tel
+        FROM parking p,owner o
+        WHERE 1=1
+        and p.owner_id=o.id
+        <if test="map.username != null and map.username.trim() != ''">
+            and o.username like concat('%',#{map.username},'%')
+        </if>
+        <if test="map.numbers != null and map.numbers.trim() != ''">
+            and p.numbers like concat('%',#{map.numbers},'%')
+        </if>
+    </select>
+</mapper>
