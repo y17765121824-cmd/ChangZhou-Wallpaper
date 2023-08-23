@@ -8,10 +8,10 @@ node {
     stage('工程编译'){
         echo '工程编译'
     }
-    stage('镜像打包'){
-        echo '镜像打包'
+    stage('生成镜像'){
+        echo '生成镜像'
     }
-    stage('docker的部署'){
-         echo 'docker的部署'
+    stage('生成容器'){
+         echo '生成容器'
     }
 }
