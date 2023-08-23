@@ -8,11 +8,22 @@ node {
     }
     stage('工程编译'){
         echo '工程编译'
+        sh """
+            PATH=/usr/local/apache-maven-3.6.3/bin:$PATH
+            mvn clean package -DskipTests=true
+        """
     }
-    stage('生成镜像'){
-        echo '生成镜像'
+    stage('镜像打包'){
+        echo '镜像打包'
+        sh 'docker build -t springboot-car:latest .'
     }
-    stage('生成容器'){
-         echo '生成容器'
+    stage('docker的部署'){
+         echo 'docker的部署'
+         //镜像名称
+         def imageName = "${project_name}:${tag}"
+         //删除原有容器
+         sh "docker rm -f ${project_name}"
+         //容器加一层挂载目录 启动容器
+         sh "docker run -id --name ${project_name} -p 8090:8090 ${imageName}"
     }
 }
