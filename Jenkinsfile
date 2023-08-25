@@ -15,8 +15,15 @@ node {
     }
     stage('镜像打包'){
         echo '镜像打包'
+        sh 'docker build -t springboot-car:latest .'
     }
     stage('docker的部署'){
          echo 'docker的部署'
+         //镜像名称
+         def imageName = "${project_name}:${tag}"
+         //删除原有容器
+         sh "docker rm -f ${project_name}"
+         //容器加一层挂载目录 启动容器
+         sh "docker run -id --name ${project_name} -p 8090:8090 ${imageName}"
     }
 }
