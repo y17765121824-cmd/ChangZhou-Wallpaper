@@ -26,12 +26,6 @@ public class OwnerController {
     @Resource
     private IOwnerService ownerService;
 
-    @GetMapping("test2")
-    public Result test() {
-        List<Owner> list = ownerService.list();
-        return Result.ok(list.get(0));
-    }
-
     /**
      * 列表
      */
