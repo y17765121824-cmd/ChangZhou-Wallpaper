@@ -29,6 +29,15 @@ public class OwnerController {
     /**
      * 列表
      */
+    @GetMapping("test")
+    public Result<List<Owner>> test() {
+        List<Owner> list = ownerService.list();
+        return Result.ok(list);
+    }
+
+    /**
+     * 列表
+     */
     @GetMapping
     public Result<List<Owner>> findAll() {
         List<Owner> list = ownerService.list();
