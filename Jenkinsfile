@@ -15,6 +15,8 @@ node {
     }
     stage('镜像打包'){
         echo '镜像打包'
+        echo '镜像打包'
+        sh 'docker build -t springboot-car:latest .'
     }
     stage('docker的部署'){
          echo 'docker的部署'
