@@ -1,4 +1,4 @@
-def project_name='demos'
+def project_name='springboot-car'
 def tag = "latest"
 // 执行脚本
 node {
