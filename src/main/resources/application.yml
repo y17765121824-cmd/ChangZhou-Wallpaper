@@ -4,7 +4,7 @@ spring:
   application:
     name: sddfp-system-service
   datasource:
-    url: jdbc:mysql://192.168.108.130:3306/community?characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://192.168.108.158:3306/community?characterEncoding=utf8&useSSL=false
     driver-class-name: com.mysql.jdbc.Driver
     username: root
     password: root
