@@ -4,7 +4,7 @@ def tag = "latest"
 node {
     stage('拉取代码') {
         echo '拉取代码'
-        git credentialsId: '02a0d89e-f022-4148-a0a0-6bb84ad4c52a', url: 'https://gitee.com/yuanjie8080/sdd-git.git'
+        git credentialsId: '02a0d89e-f022-4148-a0a0-6bb84ad4c52a', url: 'https://gitee.com/yuanjie8080/springboot-car.git'
     }
     stage('工程编译'){
         echo '工程编译'
