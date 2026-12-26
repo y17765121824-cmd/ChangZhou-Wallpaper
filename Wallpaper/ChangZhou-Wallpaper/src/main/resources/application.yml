@@ -1,0 +1,70 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /
+
+spring:
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB         # 单个文件最大值（视频较大）
+      max-request-size: 2000MB     # 整个请求最大值
+      file-size-threshold: 0       # 超过此大小写入临时文件
+  # 数据源
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/changzhou_wallpaper?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: yxb200208093475
+  # Jackson
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  # Redis
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000
+    # MongoDB
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017}
+      database: changzhou_wallpaper
+
+# MyBatis-Plus
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto                # 主键自增
+      logic-delete-field: isEnabled
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+
+# 文件存储根目录（相对项目运行目录）
+file:
+  upload-dir: uploads
+
+# JWT 配置
+jwt:
+  secret: ${JWT_SECRET:ChangZhouWallpaperLocalDevSecretKey2026MustBeLongEnough}
+  expire-ms: 86400000    # 24小时
+
+# VIP 配置
+vip:
+  price: 38.00           # VIP 解锁价格（元）
+  name: VIP专区
+
+# AI 图片生成配置（GPT Image 2 via lk888）
+openai:
+  api-key: sk-9bc73b45c017058d43dee68ff68914465a37baf5eeaabfdd
+  base-url: ${OPENAI_BASE_URL:https://api.lk888.ai}
+
+# Agnes Video 2.5 配置
+agnes:
+  api-key: sk-E1RgPMboObQPiLpAgy7QOnTWMk7t8TnhbuU9yDRL9dmFc7P4
+  base-url: ${AGNES_BASE_URL:https://apihub.agnes-ai.com/v1}
